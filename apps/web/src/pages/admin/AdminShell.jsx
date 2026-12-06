@@ -146,9 +146,17 @@ export default function AdminShell() {
             </select>
             <button
               type="button"
-              onClick={() => setShowTutorial(true)}
+              onClick={() => window.triggerPWAInstall && window.triggerPWAInstall()}
               className="btn-secondary"
               style={{ width: '100%', marginTop: 8, fontSize: 12 }}
+            >
+              📲 Instalar App en este dispositivo
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowTutorial(true)}
+              className="btn-secondary"
+              style={{ width: '100%', marginTop: 6, fontSize: 12 }}
             >
               ❓ Guía rápida paso a paso
             </button>
@@ -191,6 +199,14 @@ export default function AdminShell() {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <button
+            type="button"
+            onClick={() => window.triggerPWAInstall && window.triggerPWAInstall()}
+            style={{ background: 'var(--accent-subtle)', color: 'var(--accent)', border: '1px solid var(--border-strong)', borderRadius: 9, padding: '6px 8px', fontSize: 11, fontWeight: 800 }}
+            title="Instalar en teléfono"
+          >
+            📲 App
+          </button>
           <button
             type="button"
             onClick={() => {

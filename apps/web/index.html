@@ -2,15 +2,15 @@
 <html lang="es" data-theme="crema">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/logo-icon.svg" />
+    <link rel="icon" type="image/png" href="/logo-icon-192.png" />
     <link rel="manifest" href="/manifest.json" />
 
-    <!-- Meta tags iOS / Android PWA Pantalla Completa -->
+    <!-- Meta tags iOS (iPhone/iPad) y Android para correr como App nativa a pantalla completa -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Pastelería Pro" />
-    <link rel="apple-touch-icon" href="/logo-icon.svg" />
+    <link rel="apple-touch-icon" href="/logo-icon-192.png" />
 
     <meta name="theme-color" content="#D97706" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -20,86 +20,175 @@
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
 
-    <!-- BANNER INSTALACIÓN PWA ESTILO ECOSISTEMA ENLACE -->
+    <!-- PWA FLOATING BANNER INMEDIATO (ESTILO OFICIAL ECOSISTEMA ENLACE) -->
     <style>
       .pwa-floating-banner {
         position: fixed;
-        bottom: 76px;
+        bottom: 18px;
         left: 14px;
         right: 14px;
-        max-width: 540px;
+        max-width: 580px;
         margin: 0 auto;
-        background: linear-gradient(135deg, #071a3a 0%, #0d2550 100%);
+        background: linear-gradient(135deg, #071a3a 0%, #030d1d 100%);
         border: 1px solid rgba(245, 160, 32, 0.45);
-        border-radius: 18px;
-        padding: 12px 15px;
+        border-radius: 20px;
+        padding: 12px 16px;
         display: none;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-        z-index: 99999;
-        font-family: system-ui, -apple-system, sans-serif;
+        box-shadow: 0 14px 38px rgba(0, 0, 0, 0.65), 0 0 24px rgba(245, 160, 32, 0.18);
+        z-index: 999999;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        animation: slideUpPwa 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       }
-      .pwa-banner-left { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; }
-      .pwa-banner-icon { width: 40px; height: 40px; flex-shrink: 0; }
-      .pwa-banner-title { font-size: 13px; font-weight: 800; color: #fff; }
-      .pwa-banner-desc { font-size: 11px; color: #cbd5e1; margin-top: 2px; line-height: 1.3; }
+      @keyframes slideUpPwa {
+        from { transform: translateY(80px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+      .pwa-banner-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+      .pwa-app-icon-wrap {
+        width: 46px; height: 46px; min-width: 46px; border-radius: 12px;
+        background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(245, 160, 32, 0.3);
+        display: flex; align-items: center; justify-content: center; overflow: hidden;
+      }
+      .pwa-app-icon { width: 38px; height: 38px; object-fit: contain; border-radius: 8px; }
+      .pwa-banner-text { flex: 1; min-width: 0; }
+      .pwa-banner-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+      .pwa-banner-title { font-size: 13px; font-weight: 800; color: #ffffff; letter-spacing: -0.2px; }
+      .pwa-badge-rapido {
+        font-size: 10px; font-weight: 800; color: #F5A020;
+        background: rgba(245, 160, 32, 0.16); border: 1px solid rgba(245, 160, 32, 0.4);
+        padding: 1px 7px; border-radius: 6px; text-transform: uppercase;
+      }
+      .pwa-banner-desc {
+        font-size: 11.5px; color: #cbd5e1; margin-top: 3px; line-height: 1.35;
+      }
+      .pwa-banner-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
       .pwa-btn-install {
-        background: #F5A020; color: #071A3A; border: none; border-radius: 10px;
-        font-size: 12px; font-weight: 800; padding: 8px 13px; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 5px;
+        background: #F5A020; color: #071A3A; border: none;
+        font-size: 12.5px; font-weight: 800; padding: 9px 13px; cursor: pointer;
+        border-radius: 11px;
       }
       .pwa-btn-close {
-        background: transparent; border: none; color: #94a3b8; font-size: 16px; cursor: pointer; padding: 4px;
+        background: transparent; border: none; color: #94a3b8; font-size: 16px;
+        cursor: pointer; padding: 6px; line-height: 1;
+      }
+      /* Guía visual paso a paso para iPhone / iOS */
+      .pwa-ios-modal {
+        position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+        display: none; align-items: flex-end; justify-content: center;
+        z-index: 1000000; padding: 16px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      .pwa-ios-card {
+        background: #0d2550; color: #fff; border: 1px solid rgba(245,160,32,0.45);
+        border-radius: 22px; padding: 22px; width: 100%; max-width: 420px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.7);
       }
     </style>
 
     <div id="pwaInstallBanner" class="pwa-floating-banner">
       <div class="pwa-banner-left">
-        <img src="/logo-icon.svg" alt="Pastelería Pro" class="pwa-banner-icon" />
-        <div>
-          <div class="pwa-banner-title">Instalar Pastelería & Panadería Pro</div>
-          <div class="pwa-banner-desc">Guarda tus recetas, costos y lista de compras directo en tu celular.</div>
+        <div class="pwa-app-icon-wrap">
+          <img src="/logo-icon-192.png" alt="Pastelería Pro" class="pwa-app-icon" />
+        </div>
+        <div class="pwa-banner-text">
+          <div class="pwa-banner-title-row">
+            <span class="pwa-banner-title">Instalar Pastelería Pro en tu Teléfono</span>
+            <span class="pwa-badge-rapido">App Directa</span>
+          </div>
+          <p class="pwa-banner-desc">Abre tus recetas, costos y lista de compras desde tu pantalla de inicio.</p>
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <button class="pwa-btn-install" onclick="triggerPWAInstall()">Instalar</button>
-        <button class="pwa-btn-close" onclick="dismissPWABanner()">✕</button>
+      <div class="pwa-banner-actions">
+        <button class="pwa-btn-install" onclick="window.triggerPWAInstall()">
+          <span>📲 Instalar</span>
+        </button>
+        <button class="pwa-btn-close" onclick="window.dismissPWABanner()" title="Cerrar">✕</button>
+      </div>
+    </div>
+
+    <div id="pwaIosModal" class="pwa-ios-modal" onclick="document.getElementById('pwaIosModal').style.display='none'">
+      <div class="pwa-ios-card" onclick="event.stopPropagation()">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong style="font-size:16px;color:#F5A020;">📲 Instalar en tu Teléfono</strong>
+          <button onclick="document.getElementById('pwaIosModal').style.display='none'" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;">✕</button>
+        </div>
+        <p id="pwaGuideSteps" style="font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0 0 16px 0;white-space:pre-line;"></p>
+        <button onclick="document.getElementById('pwaIosModal').style.display='none'" style="width:100%;padding:12px;border-radius:12px;border:none;background:#F5A020;color:#071A3A;font-weight:800;font-size:14px;cursor:pointer;">
+          ¡Entendido!
+        </button>
       </div>
     </div>
 
     <script>
-      let deferredPrompt = null;
-      window.addEventListener('beforeinstallprompt', (e) => {
+      window.deferredPwaPrompt = null;
+
+      function isRunningStandalone() {
+        return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      }
+
+      function showBannerIfEligible() {
+        if (isRunningStandalone() || sessionStorage.getItem('pasteleria_pwa_dismissed') === '1') return;
+        var banner = document.getElementById('pwaInstallBanner');
+        if (banner) banner.style.display = 'flex';
+      }
+
+      window.addEventListener('beforeinstallprompt', function (e) {
         e.preventDefault();
-        deferredPrompt = e;
-        if (sessionStorage.getItem('pasteleria_pwa_dismissed') !== '1') {
-          const b = document.getElementById('pwaInstallBanner');
-          if (b) b.style.display = 'flex';
-        }
+        window.deferredPwaPrompt = e;
+        showBannerIfEligible();
       });
-      window.addEventListener('appinstalled', () => {
-        const b = document.getElementById('pwaInstallBanner');
-        if (b) b.style.display = 'none';
+
+      window.addEventListener('appinstalled', function () {
+        var banner = document.getElementById('pwaInstallBanner');
+        if (banner) banner.style.display = 'none';
+        window.deferredPwaPrompt = null;
       });
-      function dismissPWABanner() {
-        const b = document.getElementById('pwaInstallBanner');
-        if (b) b.style.display = 'none';
+
+      window.dismissPWABanner = function () {
+        var banner = document.getElementById('pwaInstallBanner');
+        if (banner) banner.style.display = 'none';
         sessionStorage.setItem('pasteleria_pwa_dismissed', '1');
-      }
-      function triggerPWAInstall() {
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          deferredPrompt.userChoice.finally(() => { deferredPrompt = null; dismissPWABanner(); });
+      };
+
+      window.triggerPWAInstall = function () {
+        if (window.deferredPwaPrompt) {
+          window.deferredPwaPrompt.prompt();
+          window.deferredPwaPrompt.userChoice.then(function (choice) {
+            if (choice.outcome === 'accepted') {
+              var banner = document.getElementById('pwaInstallBanner');
+              if (banner) banner.style.display = 'none';
+            }
+            window.deferredPwaPrompt = null;
+          });
         } else {
-          alert('📲 Para instalar en iPhone (Safari): toca Compartir 📤 y elige "Agregar a inicio".\nEn Android (Chrome): toca ⋮ y elige "Instalar aplicación".');
+          var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+          var stepsEl = document.getElementById('pwaGuideSteps');
+          var modalEl = document.getElementById('pwaIosModal');
+          if (stepsEl && modalEl) {
+            stepsEl.textContent = isIOS
+              ? 'En iPhone / iPad (Safari):\n\n1️⃣ Toca el botón Compartir (📤) en la barra inferior.\n2️⃣ Desliza hacia abajo y elige "Agregar a inicio" (➕).\n3️⃣ Toca "Agregar" arriba a la derecha.\n\n¡Quedará instalada con su ícono igual que una app nativa!'
+              : 'En Android (Chrome):\n\n1️⃣ Toca los tres puntos (⋮) arriba a la derecha.\n2️⃣ Selecciona "Instalar aplicación" o "Agregar a la pantalla principal".\n3️⃣ Confirma en "Instalar".';
+            modalEl.style.display = 'flex';
+          }
         }
-      }
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js').catch(() => {});
-        });
-      }
+      };
+
+      window.addEventListener('load', function () {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        }
+        // En celulares (Android e iPhone) muestra el aviso de instalación de inmediato al abrir la app
+        var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth <= 820;
+        if (isMobile) {
+          setTimeout(showBannerIfEligible, 600);
+        }
+      });
     </script>
   </body>
 </html>

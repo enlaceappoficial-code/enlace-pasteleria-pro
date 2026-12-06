@@ -1,9 +1,12 @@
-const CACHE_NAME = 'enlace-pasteleria-pwa-v1';
+const CACHE_NAME = 'enlace-pasteleria-pwa-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/logo-icon.svg'
+  '/logo-icon.svg',
+  '/logo-icon.png',
+  '/logo-icon-192.png',
+  '/logo-icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -26,7 +29,6 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
 
-  // Estrategia Network-First con respaldo en caché para lectura offline de recetas e insumos
   event.respondWith(
     fetch(event.request)
       .then((response) => {

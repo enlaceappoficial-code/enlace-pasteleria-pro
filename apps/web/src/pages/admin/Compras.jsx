@@ -11,24 +11,36 @@ export default function Compras() {
   const [checks, setChecks] = useState({})
   const [onlyMissing, setOnlyMissing] = useState(false)
 
-  useEffect(() => {
-    apiGet('/api/recipes').then((r) => {
-      const list = r.recipes || []
-      setRecipes(list)
-      if (list.length > 0) {
+  async function loadInitial() {
+    const r = await apiGet('/api/recipes')
+    const list = r.recipes || []
+    setRecipes(list)
+    if (list.length > 0) {
+      const res = await apiPost('/api/shopping-list/calculate', { selections: [] })
+      if (res.savedSelections && Object.keys(res.savedSelections).length > 0) {
+        setBatchesByRecipe(res.savedSelections)
+        setShopping(res)
+        if (res.checks) setChecks(res.checks)
+      } else {
         const initial = { [list[0].id]: 1 }
         setBatchesByRecipe(initial)
-        recalculate(initial)
+        recalculate(initial, false)
       }
-    })
+    }
+  }
+
+  useEffect(() => {
+    loadInitial()
+    window.addEventListener('pasteleria:cloud-sync', loadInitial)
+    return () => window.removeEventListener('pasteleria:cloud-sync', loadInitial)
   }, [])
 
-  async function recalculate(nextMap) {
+  async function recalculate(nextMap, saveSelections = true) {
     const selections = Object.entries(nextMap)
       .filter(([, b]) => Number(b) > 0)
       .map(([recipeId, batches]) => ({ recipeId, batches: Number(batches) }))
 
-    const res = await apiPost('/api/shopping-list/calculate', { selections })
+    const res = await apiPost('/api/shopping-list/calculate', { selections, saveSelections })
     setShopping(res)
     if (res.checks) setChecks(res.checks)
   }

@@ -52,7 +52,12 @@ export default function CostosBase() {
     setOverhead(rExp.overhead || null)
   }
 
-  useEffect(() => { loadAll() }, [])
+  useEffect(() => {
+    loadAll()
+    const onSync = () => { if (!editingIng) loadAll() }
+    window.addEventListener('pasteleria:cloud-sync', onSync)
+    return () => window.removeEventListener('pasteleria:cloud-sync', onSync)
+  }, [editingIng])
 
   useEffect(() => {
     if (shop) {

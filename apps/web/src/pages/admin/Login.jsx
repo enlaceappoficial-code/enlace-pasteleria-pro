@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { apiPost } from '../../lib/api'
+import { apiPost, isSupabaseEnabled } from '../../lib/api'
 
 export default function Login() {
   const nav = useNavigate()
-  const [email, setEmail] = useState('admin@enlace.cl')
-  const [password, setPassword] = useState('admin123')
+  const [email, setEmail] = useState(isSupabaseEnabled ? '' : 'admin@enlace.cl')
+  const [password, setPassword] = useState(isSupabaseEnabled ? '' : 'admin123')
   const [showPass, setShowPass] = useState(false)
   const [err, setErr] = useState('')
   const [loading, setLoading] = useState(false)
@@ -105,7 +105,9 @@ export default function Login() {
           marginTop: 16, padding: '10px 12px', borderRadius: 10,
           background: 'var(--bg-soft)', fontSize: 12, color: 'var(--muted)', textAlign: 'center',
         }}>
-          💡 Cuenta demo lista: <strong>admin@enlace.cl</strong> / <strong>admin123</strong>
+          {isSupabaseEnabled
+            ? '☁️ Sincronización en línea activa: usa el mismo correo en tus 2 teléfonos para ver tus recetas al instante.'
+            : <>💡 Cuenta demo local: <strong>admin@enlace.cl</strong> / <strong>admin123</strong></>}
         </div>
 
         <div style={{ textAlign: 'center', marginTop: 18, paddingTop: 16, borderTop: '1px solid var(--border)' }}>

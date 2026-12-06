@@ -1,6 +1,6 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import { apiGet, apiPost } from '../../lib/api'
+import { apiGet, apiPost, isSupabaseEnabled } from '../../lib/api'
 
 const NAV_ITEMS = [
   { to: '/admin', label: 'Inicio', emoji: '🏠', exact: true },
@@ -48,6 +48,9 @@ export default function AdminShell() {
     if (!localStorage.getItem('pasteleria_tutorial_seen')) {
       setShowTutorial(true)
     }
+    const onCloudSync = () => reloadShop()
+    window.addEventListener('pasteleria:cloud-sync', onCloudSync)
+    return () => window.removeEventListener('pasteleria:cloud-sync', onCloudSync)
   }, [])
 
   function changeTheme(next) {
@@ -194,7 +197,9 @@ export default function AdminShell() {
             <div style={{ fontWeight: 800, fontSize: 14.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {shop?.name || 'Pastelería Pro'}
             </div>
-            <div style={{ fontSize: 10, fontWeight: 800, color: 'var(--accent)' }}>ENLACE DULCE & PAN</div>
+            <div style={{ fontSize: 10, fontWeight: 800, color: 'var(--accent)' }}>
+              {isSupabaseEnabled ? '☁️ EN LÍNEA · MULTI-TELÉFONO' : 'ENLACE DULCE & PAN'}
+            </div>
           </div>
         </div>
 

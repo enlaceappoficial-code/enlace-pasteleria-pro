@@ -1,38 +1,35 @@
-# 🧁 Enlace Pastelería & Panadería Pro (PWA)
+# 🧁 Enlace Pastelería & Panadería Pro (PWA + Supabase Cloud Sync)
 
-Aplicación vertical oficial del **Ecosistema Enlace** diseñada para emprendimientos de **panadería, pastelería y repostería artesanal**. Elimina el cuaderno y la calculadora registrando insumos, maquinaria, servicios básicos y recetas escalables, proponiendo precios rentables y convirtiendo cada receta en contenido promocional para **Instagram, WhatsApp y Red Social Enlace**.
-
----
-
-## ✨ Características Principales
-
-1. **Multiusuario Real (Multi-Taller):** Cualquier emprendedora o panadero puede crear su propia cuenta (`/admin/register`) con su link único (`/b/su-marca`), precargando opcionalmente el kit chileno de insumos y recetas base.
-2. **Identificación Completa de Costos (`/admin/costos`):**
-   - **Insumos y Envases:** Conversión automática (`kg`→`g`, `L`→`ml`, `un`), % merma y control de stock en despensa.
-   - **Maquinaria y Cocción:** Cálculo por hora de hornos eléctricos (`kW × tarifa kWh`), hornos a gas y batidoras, incluyendo desgaste/reposición del equipo.
-   - **Servicios Básicos y Mano de Obra:** Prorrateo automático de luz base, agua, gas, internet/arriendo + sueldo por hora de la emprendedora.
-3. **Recetario Escalable + Propuesta de Precio (`/admin/recetas`):**
-   - Guarda materiales, empaques, minutos de horno y el paso a paso.
-   - **Escalador en vivo:** Ajusta por multiplicador (`0.5×`, `1.5×`, `2×`, `3×`) o por cantidad exacta de porciones/unidades deseadas, con opción de guardar la variante.
-   - **3 Propuestas de Venta:** *Mayorista*, *Precio Ideal Sugerido* y *Premium*, mostrando cuánto queda realmente en casa (sueldo + ganancia neta).
-4. **Lista de Compras sin Olvidar Nada (`/admin/compras`):**
-   - Selecciona qué recetas hornearás y cuántas tandas; consolida todos los gramos/unidades, descuenta tu despensa, calcula cuántos paquetes comprar en el súper y envía la lista a WhatsApp.
-5. **Difusión en Instagram, WhatsApp y Red Social Enlace:**
-   - Genera afiches PNG `1080×1350` con foto, ingredientes, forma de hacer y marca del negocio (**ocultando siempre tus costos internos**).
-   - Páginas públicas sin login: Vitrina de ventas (`/b/:slug`) y Receta interactiva (`/r/:slug/:recipeId`) con botón de encargo directo al WhatsApp del negocio.
-   - Integración estándar **Ecosistema Enlace v2.0** (`EnlaceOutbox` + Edge Functions `enlace-vincular` y `enlace-api`).
-6. **PWA Instalable:** `manifest.json`, Service Worker `sw.js` con respaldo offline y banner de instalación para Android/iPhone/PC.
+Aplicación vertical oficial del **Ecosistema Enlace** diseñada para emprendimientos de **panadería, pastelería y repostería artesanal**. Funciona como **PWA instalable en múltiples teléfonos sincronizados en línea con Supabase** (sin necesitar servidor intermedio en Render).
 
 ---
 
-## 🚀 Cómo Ejecutar en Desarrollo
+## ☁️ Despliegue en Línea Multi-Teléfono (Supabase + Cloudflare Pages)
+
+Con esta arquitectura, cualquier usuario inicia sesión con su correo y contraseña en **2 o más teléfonos** y ve sus recetas, insumos, gastos de luz/horno, presupuestos y lista de compras sincronizados en tiempo real:
+
+### Paso 1: Crear tablas en Supabase (1 minuto)
+1. Abre tu proyecto en [Supabase](https://supabase.com) (puedes usar un proyecto nuevo gratuito o tu proyecto actual de Enlace; todas las tablas usan el prefijo `pasteleria_` para no chocar con ninguna tabla existente).
+2. Ve a **SQL Editor → New Query**, pega el contenido completo de [`supabase/schema_pasteleria_pro.sql`](./supabase/schema_pasteleria_pro.sql) y presiona **Run**.
+3. En **Authentication → Providers → Email**, desactiva *"Confirm email"* para que al crear cuenta ingresen de inmediato.
+4. *(Opcional para refresco instantáneo entre 2 teléfonos abiertos a la vez)*: En **Database → Publications → supabase_realtime**, activa las tablas `pasteleria_recipes`, `pasteleria_ingredients` y `pasteleria_shops`.
+
+### Paso 2: Publicar en Cloudflare Pages (`pasteleria.redenlace.cl`)
+1. En Cloudflare → **Workers & Pages → Create → Pages → Connect to Git** → elige `enlaceappoficial-code/enlace-pasteleria-pro`.
+2. **Build command:** `npm run build`
+3. **Build output directory:** `apps/web/dist`
+4. En **Settings → Environment Variables**, agrega:
+   - `VITE_SUPABASE_URL` = URL de tu proyecto Supabase (`https://xxxx.supabase.co`)
+   - `VITE_SUPABASE_ANON_KEY` = Tu clave pública `anon public` de Supabase
+5. En **Custom domains**, agrega `pasteleria.redenlace.cl`.
+
+---
+
+## 💻 Desarrollo Local
+
+Si tienes `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` en `apps/web/.env`, basta con correr `npm run dev:web`. Si no defines variables de Supabase, la app usa automáticamente el servidor local de respaldo (`Express + SQLite`):
 
 ```bash
-cd enlace-pasteleria-pro
 npm install
 npm run dev
 ```
-
-- **Frontend PWA:** `http://localhost:5197`
-- **Backend API:** `http://localhost:5194`
-- **Cuenta Demo Precargada:** `admin@enlace.cl` / `admin123` (Vitrina pública: `/b/dulce-hogar`)

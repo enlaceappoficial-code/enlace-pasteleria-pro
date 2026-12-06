@@ -69,6 +69,12 @@ export default function Recetas() {
     })
   }, [])
 
+  useEffect(() => {
+    const onSync = () => { if (mode === 'list') loadAll() }
+    window.addEventListener('pasteleria:cloud-sync', onSync)
+    return () => window.removeEventListener('pasteleria:cloud-sync', onSync)
+  }, [mode])
+
   function startNewRecipe() {
     setForm({
       ...emptyForm,

@@ -15,10 +15,10 @@ export default function Dashboard() {
   const [quickMargin, setQuickMargin] = useState(50)
 
   useEffect(() => {
-    apiGet('/api/dashboard')
-      .then(setData)
-      .catch(() => {})
-      .finally(() => setLoading(false))
+    const fetchDash = () => apiGet('/api/dashboard').then(setData).catch(() => {}).finally(() => setLoading(false))
+    fetchDash()
+    window.addEventListener('pasteleria:cloud-sync', fetchDash)
+    return () => window.removeEventListener('pasteleria:cloud-sync', fetchDash)
   }, [])
 
   if (loading) {

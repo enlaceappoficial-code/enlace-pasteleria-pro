@@ -1,0 +1,194 @@
+// Esquema de referencia compatible con el estándar Ecosistema Enlace v2.0
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Shop {
+  id                  String   @id @default(cuid())
+  appId               String   @default("PASTELERIA")
+  businessType        String   @default("pasteleria_panaderia") // pasteleria | panaderia | ambos
+  planId              String   @default("PRO")
+  name                String
+  slug                String   @unique
+  phone               String?
+  instagram           String?
+  city                String?
+  logoUrl             String?
+  electricityKwhCost  Float    @default(240)    // CLP por kWh en Chile
+  gasKgCost           Float    @default(1850)   // CLP por kg de gas licuado
+  hourlyLaborRate     Float    @default(4500)   // Valor hora trabajo emprendedora (CLP)
+  monthlyWorkHours    Float    @default(120)    // Horas productivas al mes para prorratear gastos fijos
+  defaultMarginPct    Float    @default(50)     // Margen sobre precio de venta sugerido (%)
+  wholesaleMarginPct  Float    @default(32)     // Margen mayorista (%)
+  premiumMarginPct    Float    @default(65)     // Margen alta decoración / personalizado (%)
+  includeVat          Boolean  @default(false)  // Agregar IVA 19% opcional
+  enlaceProfileId     String?
+  enlaceTokenApp      String?
+  enlaceDisponible    Boolean  @default(false)
+  enlaceMsg           String   @default("Recién horneado disponible hoy")
+  enlaceLastSyncAt    DateTime?
+  bankName            String?
+  bankAccountType     String?
+  bankAccountNumber   String?
+  bankRut             String?
+  bankOwnerName       String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  admins          AdminUser[]
+  ingredients     Ingredient[]
+  equipment       Equipment[]
+  monthlyExpenses MonthlyExpense[]
+  recipes         Recipe[]
+  quotes          Quote[]
+  outbox          EnlaceOutbox[]
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  shopId       String
+  fullName     String?
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+}
+
+model Ingredient {
+  id            String   @id @default(cuid())
+  shopId        String
+  name          String
+  category      String   @default("secos") // secos | lacteos_huevos | frutas_rellenos | chocolates | panaderia | empaque | otros
+  purchaseQty   Float    @default(1000)    // Ej: 1000 (1 kg = 1000 g) o 30 (bandeja 30 huevos)
+  purchaseUnit  String   @default("g")     // g | kg | ml | l | un
+  baseUnit      String   @default("g")     // g | ml | un
+  purchasePrice Float    @default(0)       // Precio pagado por el formato de compra en CLP
+  wastePct      Float    @default(0)       // % merma (ej. 3%)
+  stockQty      Float    @default(0)       // Cantidad actual en despensa (en baseUnit)
+  supplier      String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  shop        Shop               @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  recipeItems RecipeIngredient[]
+}
+
+model Equipment {
+  id                  String   @id @default(cuid())
+  shopId              String
+  name                String
+  energyType          String   @default("electricidad") // electricidad | gas | manual
+  powerKw             Float    @default(0)              // Potencia en kW (ej. horno 2.2)
+  gasGramsPerHour     Float    @default(0)              // Consumo gas g/hora (ej. horno gas 250 g/h)
+  purchasePrice       Float    @default(0)              // Valor de compra del equipo en CLP
+  usefulLifeHours     Float    @default(3000)           // Vida útil estimada en horas de uso
+  extraCostPerHour    Float    @default(0)              // Mantención u otro costo hora
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  shop        Shop              @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  recipeUsages RecipeEquipment[]
+}
+
+model MonthlyExpense {
+  id        String   @id @default(cuid())
+  shopId    String
+  nombre    String
+  categoria String   @default("servicios_basicos") // luz | agua | gas | internet | arriendo | permisos | otros
+  monto     Float    @default(0)
+  activo    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+}
+
+model Recipe {
+  id               String   @id @default(cuid())
+  shopId           String
+  name             String
+  category         String   @default("Tortas y Pasteles")
+  description      String?
+  stepsText        String?  // Paso a paso / forma de hacer para recordar y compartir
+  tipsText         String?  // Secreto o tip de horneado
+  photoUrl         String?  // Base64 optimizado o URL
+  yieldQty         Float    @default(1)
+  yieldUnit        String   @default("unidad") // porciones | unidades | kg | docenas
+  prepMinutes      Float    @default(45)       // Minutos mano de obra directa
+  bakeMinutes      Float    @default(35)       // Minutos cocción / reposo operativo
+  customMarginPct  Float?                      // Margen personalizado para esta receta
+  finalSalePrice   Float?                      // Precio fijado por la emprendedora (CLP)
+  isPublicCatalog  Boolean  @default(true)     // Mostrar en vitrina de ventas /b/:slug
+  isPublicRecipe   Boolean  @default(true)     // Permitir compartir receta paso a paso /r/:slug/:id
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  shop      Shop               @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  items     RecipeIngredient[]
+  equipment RecipeEquipment[]
+}
+
+model RecipeIngredient {
+  id           String  @id @default(cuid())
+  recipeId     String
+  ingredientId String
+  quantity     Float   // En unidad de uso (g, kg, ml, l, un)
+  unit         String  @default("g")
+  note         String? // Ej: "a temperatura ambiente" o "tamizada"
+
+  recipe     Recipe     @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  ingredient Ingredient @relation(fields: [ingredientId], references: [id], onDelete: Restrict)
+}
+
+model RecipeEquipment {
+  id          String @id @default(cuid())
+  recipeId    String
+  equipmentId String
+  minutesUsed Float  @default(30)
+
+  recipe    Recipe    @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  equipment Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+}
+
+model Quote {
+  id           String   @id @default(cuid())
+  shopId       String
+  clientName   String
+  clientPhone  String?
+  eventDate    String?
+  itemsJson    String   // JSON con recetas escaladas y extras
+  extraDecor   Float    @default(0)
+  deliveryFee  Float    @default(0)
+  discount     Float    @default(0)
+  totalPrice   Float    @default(0)
+  depositPct   Float    @default(50)
+  notes        String?
+  status       String   @default("PENDIENTE") // PENDIENTE | APROBADO | ENTREGADO
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+}
+
+model EnlaceOutbox {
+  id            String   @id @default(cuid())
+  shopId        String
+  endpoint      String
+  method        String
+  body          String
+  status        String   @default("PENDING")
+  attempts      Int      @default(0)
+  nextAttemptAt DateTime @default(now())
+  lastError     String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+}

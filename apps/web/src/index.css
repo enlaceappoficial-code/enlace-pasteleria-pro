@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+/* ─── TEMA 1: CREMA ARTESANAL (Por defecto: súper legible en cocina iluminada) ─── */
+:root,
+[data-theme="crema"] {
+  --bg: #FFF9F2;
+  --bg-soft: #F7EFE4;
+  --card: #FFFFFF;
+  --card-2: #FDF6EC;
+  --text: #291D12;
+  --muted: #786452;
+  --soft: #A38F7D;
+  --border: #EADBC8;
+  --border-strong: #D97706;
+  --accent: #D97706;
+  --accent-hover: #B45309;
+  --accent-subtle: rgba(217, 119, 6, 0.11);
+  --enlace-blue: #2563EB;
+  --enlace-orange: #F5A020;
+  --green: #16A34A;
+  --green-subtle: rgba(22, 163, 74, 0.12);
+  --red: #DC2626;
+  --red-subtle: rgba(220, 38, 38, 0.10);
+  --shadow: 0 8px 26px rgba(84, 51, 16, 0.07);
+  --btn-text: #FFFFFF;
+}
+
+/* ─── TEMA 2: ENLACE OFICIAL (Azul Marino Corporativo + Naranja Vibrante) ─── */
+[data-theme="enlace"] {
+  --bg: #071A3A;
+  --bg-soft: #0B224A;
+  --card: #0D2550;
+  --card-2: #133268;
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --soft: #64748B;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(245, 160, 32, 0.5);
+  --accent: #F5A020;
+  --accent-hover: #FFAE33;
+  --accent-subtle: rgba(245, 160, 32, 0.14);
+  --enlace-blue: #3B82F6;
+  --enlace-orange: #F5A020;
+  --green: #4ADE80;
+  --green-subtle: rgba(74, 222, 128, 0.14);
+  --red: #F87171;
+  --red-subtle: rgba(248, 113, 113, 0.14);
+  --shadow: 0 14px 32px rgba(0, 8, 24, 0.45);
+  --btn-text: #071A3A;
+}
+
+/* ─── TEMA 3: ROSA PASTELERA BOUTIQUE ─── */
+[data-theme="rosa"] {
+  --bg: #FFF5F7;
+  --bg-soft: #FCE8EE;
+  --card: #FFFFFF;
+  --card-2: #FFF0F4;
+  --text: #3B1222;
+  --muted: #855265;
+  --soft: #B08294;
+  --border: #F3D1DC;
+  --border-strong: #DB2777;
+  --accent: #DB2777;
+  --accent-hover: #BE185D;
+  --accent-subtle: rgba(219, 39, 119, 0.10);
+  --enlace-blue: #2563EB;
+  --enlace-orange: #F5A020;
+  --green: #16A34A;
+  --green-subtle: rgba(22, 163, 74, 0.12);
+  --red: #E11D48;
+  --red-subtle: rgba(225, 29, 72, 0.10);
+  --shadow: 0 8px 26px rgba(131, 24, 67, 0.08);
+  --btn-text: #FFFFFF;
+}
+
+:root {
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --radius-xl: 20px;
+  --radius-lg: 15px;
+  --radius-md: 11px;
+  --radius-sm: 8px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+  line-height: 1.45;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+input, select, textarea {
+  font-family: var(--font-body);
+  background: var(--card-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 11px 13px;
+  font-size: 14px;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-subtle);
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--btn-text);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: transform 0.15s, opacity 0.2s;
+}
+.btn-primary:hover { opacity: 0.94; }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-secondary {
+  background: var(--card-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 15px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.badge-accent { background: var(--accent-subtle); color: var(--accent); }
+.badge-green { background: var(--green-subtle); color: var(--green); }
+.badge-red { background: var(--red-subtle); color: var(--red); }
+
+.field-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+
+/* ─── LAYOUT RESPONSIVO (MÓVIL BOTTOM NAV + DESKTOP SIDEBAR) ─── */
+.app-shell {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.desktop-sidebar { display: none; }
+.mobile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(8px + var(--safe-t)) 14px 8px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  z-index: 20;
+}
+.main-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.page-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 16px 14px 90px;
+}
+.mobile-bottom-nav {
+  display: flex;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  padding-bottom: var(--safe-b);
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+@media (min-width: 920px) {
+  .app-shell { flex-direction: row; }
+  .desktop-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 258px;
+    background: var(--card);
+    border-right: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .mobile-header { display: none; }
+  .mobile-bottom-nav { display: none; }
+  .page-wrap { padding: 26px 32px 60px; }
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+@media (min-width: 680px) {
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+}

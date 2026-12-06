@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071A3A"/>
+      <stop offset="100%" stop-color="#12326B"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)" stroke="#F5A020" stroke-width="6"/>
+  <!-- Gorro / Glaseado batido -->
+  <path d="M72 128 C58 106, 74 74, 102 78 C110 56, 146 56, 154 78 C182 74, 198 106, 184 128 Z" fill="url(#cream)"/>
+  <!-- Cereza / Punto Naranja Enlace -->
+  <circle cx="128" cy="56" r="13" fill="#F5A020"/>
+  <!-- Base Cupcake / Molde panadero -->
+  <path d="M78 134 L178 134 L164 196 C162 204, 154 208, 146 208 L110 208 C102 208, 94 204, 92 196 Z" fill="url(#warm)"/>
+  <line x1="106" y1="144" x2="112" y2="198" stroke="#7C2D12" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+  <line x1="128" y1="144" x2="128" y2="198" stroke="#7C2D12" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+  <line x1="150" y1="144" x2="144" y2="198" stroke="#7C2D12" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+</svg>

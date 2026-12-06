@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es" data-theme="crema">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/logo-icon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Meta tags iOS / Android PWA Pantalla Completa -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Pastelería Pro" />
+    <link rel="apple-touch-icon" href="/logo-icon.svg" />
+
+    <meta name="theme-color" content="#D97706" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Enlace Pastelería & Panadería Pro | Recetas, Costos y Presupuestos</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- BANNER INSTALACIÓN PWA ESTILO ECOSISTEMA ENLACE -->
+    <style>
+      .pwa-floating-banner {
+        position: fixed;
+        bottom: 76px;
+        left: 14px;
+        right: 14px;
+        max-width: 540px;
+        margin: 0 auto;
+        background: linear-gradient(135deg, #071a3a 0%, #0d2550 100%);
+        border: 1px solid rgba(245, 160, 32, 0.45);
+        border-radius: 18px;
+        padding: 12px 15px;
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        z-index: 99999;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      .pwa-banner-left { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; }
+      .pwa-banner-icon { width: 40px; height: 40px; flex-shrink: 0; }
+      .pwa-banner-title { font-size: 13px; font-weight: 800; color: #fff; }
+      .pwa-banner-desc { font-size: 11px; color: #cbd5e1; margin-top: 2px; line-height: 1.3; }
+      .pwa-btn-install {
+        background: #F5A020; color: #071A3A; border: none; border-radius: 10px;
+        font-size: 12px; font-weight: 800; padding: 8px 13px; cursor: pointer;
+      }
+      .pwa-btn-close {
+        background: transparent; border: none; color: #94a3b8; font-size: 16px; cursor: pointer; padding: 4px;
+      }
+    </style>
+
+    <div id="pwaInstallBanner" class="pwa-floating-banner">
+      <div class="pwa-banner-left">
+        <img src="/logo-icon.svg" alt="Pastelería Pro" class="pwa-banner-icon" />
+        <div>
+          <div class="pwa-banner-title">Instalar Pastelería & Panadería Pro</div>
+          <div class="pwa-banner-desc">Guarda tus recetas, costos y lista de compras directo en tu celular.</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button class="pwa-btn-install" onclick="triggerPWAInstall()">Instalar</button>
+        <button class="pwa-btn-close" onclick="dismissPWABanner()">✕</button>
+      </div>
+    </div>
+
+    <script>
+      let deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (sessionStorage.getItem('pasteleria_pwa_dismissed') !== '1') {
+          const b = document.getElementById('pwaInstallBanner');
+          if (b) b.style.display = 'flex';
+        }
+      });
+      window.addEventListener('appinstalled', () => {
+        const b = document.getElementById('pwaInstallBanner');
+        if (b) b.style.display = 'none';
+      });
+      function dismissPWABanner() {
+        const b = document.getElementById('pwaInstallBanner');
+        if (b) b.style.display = 'none';
+        sessionStorage.setItem('pasteleria_pwa_dismissed', '1');
+      }
+      function triggerPWAInstall() {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.finally(() => { deferredPrompt = null; dismissPWABanner(); });
+        } else {
+          alert('📲 Para instalar en iPhone (Safari): toca Compartir 📤 y elige "Agregar a inicio".\nEn Android (Chrome): toca ⋮ y elige "Instalar aplicación".');
+        }
+      }
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>

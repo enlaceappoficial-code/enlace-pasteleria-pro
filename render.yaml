@@ -1,0 +1,27 @@
+# Blueprint opcional para desplegar el backend API en Render (igual que Agenda Pro)
+services:
+  - type: web
+    name: enlace-pasteleria-api
+    runtime: node
+    rootDir: apps/api
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "5194"
+      - key: CORS_ORIGIN
+        value: https://pasteleria.redenlace.cl
+      - key: APP_SLUG
+        value: pasteleria
+      - key: SUPABASE_URL
+        value: https://mlvzcipnjtcjabyoprrl.supabase.co
+      - key: ENLACE_API_URL
+        value: https://mlvzcipnjtcjabyoprrl.supabase.co/functions/v1/enlace-api
+      - key: ENLACE_VINCULAR_URL
+        value: https://mlvzcipnjtcjabyoprrl.supabase.co/functions/v1/enlace-vincular
+      - key: SESSION_SECRET
+        generateValue: true

@@ -1,0 +1,22 @@
+{
+  "name": "enlace-pasteleria-pro",
+  "version": "1.0.0",
+  "description": "Enlace Pastelería & Panadería Pro - Costeo de Recetas, Presupuestos, Lista de Compras y Difusión Social PWA",
+  "private": true,
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c yellow,cyan \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "dev:api": "npm run dev -w apps/api",
+    "dev:web": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "db:seed": "npm run db:seed -w apps/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

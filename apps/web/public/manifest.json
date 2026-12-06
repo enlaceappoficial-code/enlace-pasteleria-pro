@@ -1,0 +1,37 @@
+{
+  "short_name": "Pastelería Pro",
+  "name": "Enlace Pastelería & Panadería Pro",
+  "description": "Calculadora inteligente de costos, recetario escalable, lista de compras y difusión en Instagram, WhatsApp y Red Enlace.",
+  "icons": [
+    {
+      "src": "/logo-icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/admin",
+  "scope": "/",
+  "background_color": "#FFFBF5",
+  "theme_color": "#D97706",
+  "display": "standalone",
+  "orientation": "any",
+  "categories": ["business", "food", "productivity"],
+  "shortcuts": [
+    {
+      "name": "Mis Recetas y Costos",
+      "short_name": "Recetas",
+      "url": "/admin/recetas"
+    },
+    {
+      "name": "Lista de Compras",
+      "short_name": "Compras",
+      "url": "/admin/compras"
+    },
+    {
+      "name": "Insumos y Gastos",
+      "short_name": "Costos",
+      "url": "/admin/costos"
+    }
+  ]
+}

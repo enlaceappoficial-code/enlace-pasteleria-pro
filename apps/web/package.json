@@ -1,12 +1,13 @@
 {
-  "name": "web",
+  "name": "enlace-pasteleria-web",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "cf deploy"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.4",
@@ -15,7 +16,9 @@
     "react-router-dom": "^7.4.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.4",
-    "vite": "^6.2.0"
+    "@cloudflare/vite-plugin": "^2.0.3",
+    "@vitejs/plugin-react": "^5.2.0",
+    "cf": "^1.1.0",
+    "vite": "^7.0.0"
   }
 }

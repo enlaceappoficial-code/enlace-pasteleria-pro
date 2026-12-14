@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
+import { createLocalSupabaseShim } from './localSupabaseShim'
 import {
   normalizeToBase,
   computeIngredientMetrics,
@@ -21,9 +22,10 @@ const SUPABASE_ANON_KEY = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim()
 const ENLACE_SOCIAL_URL = (import.meta.env.VITE_ENLACE_SUPABASE_URL || 'https://mlvzcipnjtcjabyoprrl.supabase.co').replace(/\/$/, '')
 const ENLACE_SOCIAL_ANON = (import.meta.env.VITE_ENLACE_SUPABASE_ANON_KEY || SUPABASE_ANON_KEY || '').trim()
 
-export const isSupabaseEnabled = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY)
+export const isCloudSupabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY)
+export const isSupabaseEnabled = true
 
-export const supabase = isSupabaseEnabled
+export const supabase = isCloudSupabaseConfigured
   ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       auth: {
         persistSession: true,
@@ -31,7 +33,7 @@ export const supabase = isSupabaseEnabled
         detectSessionInUrl: true,
       },
     })
-  : null
+  : createLocalSupabaseShim()
 
 // ─── SINCRONIZACIÓN EN TIEMPO REAL ENTRE 2 O MÁS TELÉFONOS ──────────────────
 let realtimeStarted = false

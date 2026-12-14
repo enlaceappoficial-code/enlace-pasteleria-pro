@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { apiPost, isSupabaseEnabled } from '../../lib/api'
+import { apiPost, isCloudSupabaseConfigured } from '../../lib/api'
 
 export default function Login() {
   const nav = useNavigate()
-  const [email, setEmail] = useState(isSupabaseEnabled ? '' : 'admin@enlace.cl')
-  const [password, setPassword] = useState(isSupabaseEnabled ? '' : 'admin123')
+  const [email, setEmail] = useState(isCloudSupabaseConfigured ? '' : 'admin@enlace.cl')
+  const [password, setPassword] = useState(isCloudSupabaseConfigured ? '' : 'admin123')
   const [showPass, setShowPass] = useState(false)
   const [err, setErr] = useState('')
   const [loading, setLoading] = useState(false)

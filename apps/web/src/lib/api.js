@@ -1,4 +1,4 @@
-import { isSupabaseEnabled, handleSupabaseRequest } from './supabaseApi'
+import { isSupabaseEnabled, isCloudSupabaseConfigured, handleSupabaseRequest } from './supabaseApi'
 
 const API_BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/+$/, '')
 
@@ -33,4 +33,4 @@ export const apiGet = (url) => request('GET', url)
 export const apiPost = (url, body = {}) => request('POST', url, body)
 export const apiPatch = (url, body = {}) => request('PATCH', url, body)
 export const apiDelete = (url, body) => request('DELETE', url, body)
-export { isSupabaseEnabled }
+export { isSupabaseEnabled, isCloudSupabaseConfigured }

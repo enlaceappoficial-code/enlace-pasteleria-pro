@@ -105,9 +105,9 @@ export default function Login() {
           marginTop: 16, padding: '10px 12px', borderRadius: 10,
           background: 'var(--bg-soft)', fontSize: 12, color: 'var(--muted)', textAlign: 'center',
         }}>
-          {isSupabaseEnabled
+          {isCloudSupabaseConfigured
             ? '☁️ Sincronización en línea activa: usa el mismo correo en tus 2 teléfonos para ver tus recetas al instante.'
-            : <>💡 Cuenta demo local: <strong>admin@enlace.cl</strong> / <strong>admin123</strong></>}
+            : <>💡 Cuenta demo rápida: <strong>admin@enlace.cl</strong> / <strong>admin123</strong> (o crea tu cuenta gratis abajo)</>}
         </div>
 
         <div style={{ textAlign: 'center', marginTop: 18, paddingTop: 16, borderTop: '1px solid var(--border)' }}>

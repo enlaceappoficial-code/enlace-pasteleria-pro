@@ -141,6 +141,7 @@ function createQueryBuilder(table) {
     payload: null,
     filters: [],
     orders: [],
+    limitCount: null,
     mode: 'list', // 'list' | 'single' | 'maybeSingle'
   }
 
@@ -223,6 +224,10 @@ function createQueryBuilder(table) {
       })
     }
 
+    if (state.limitCount != null) {
+      result = result.slice(0, state.limitCount)
+    }
+
     if (state.mode === 'single') {
       if (!result[0]) return { data: null, error: { message: 'Row not found' } }
       return { data: result[0], error: null }
@@ -257,6 +262,10 @@ function createQueryBuilder(table) {
     },
     order(col, opts = {}) {
       state.orders.push({ col, ascending: opts.ascending !== false })
+      return builder
+    },
+    limit(n) {
+      state.limitCount = Number(n)
       return builder
     },
     single() {
